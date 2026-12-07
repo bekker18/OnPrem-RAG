@@ -26,6 +26,23 @@ services:
       QDRANT__TELEMETRY_DISABLED: "true"
     restart: unless-stopped
 
+  app:
+    build:
+      context: .
+      dockerfile: dockerfile
+    command: sleep infinity
+    volumes:
+      - .:/workspace
+      - claude_config:/root/.claude
+    environment:
+      CLAUDE_CONFIG_DIR: /root/.claude
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - ollama
+      - dqrant
+
 volumes:
   ollama_models:
   qdrant_data:
+  claude_config:

@@ -1,9 +1,9 @@
 {
   "name": "OnPrem-RAG",
-  "build": { "dockerfile": "../dockerfile", "context": ".." },
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "app",
   "workspaceFolder": "/workspace",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
-  "runArgs": ["--gpus=all"],
+  "shutdownAction": "none",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -31,6 +31,5 @@
         "redhat.telemetry.enabled": false
       }
     }
-  },
-  "postCreateCommand": "pip install -r requirements.txt"
+  }
 }
