@@ -1,2 +1,6 @@
 CLAUDE.md
 HISTORY.md
+
+data/
+.env
+__pycache__/
