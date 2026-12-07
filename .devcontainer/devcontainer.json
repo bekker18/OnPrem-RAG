@@ -13,7 +13,23 @@
         "anthropic.claude-code",
         "redhat.vscode-yaml"
       ],
-      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+  
+        "[python]":{
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll.ruff": "never"
+          }
+        },
+        "ruff.importStrategy": "fromEnvironment",
+
+        "files.eol": "\n",
+        "redhat.telemetry.enabled": false
+      }
     }
   },
   "postCreateCommand": "pip install -r requirements.txt"
