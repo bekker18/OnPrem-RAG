@@ -40,7 +40,7 @@ services:
       - "127.0.0.1:8000:8000"
     depends_on:
       - ollama
-      - dqrant
+      - qdrant
 
 volumes:
   ollama_models:
