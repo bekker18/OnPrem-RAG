@@ -9,7 +9,9 @@
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
-        "charliermarsh.ruff"
+        "charliermarsh.ruff",
+        "anthropic.claude-code",
+        "redhat.vscode-yaml"
       ],
       "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
     }
