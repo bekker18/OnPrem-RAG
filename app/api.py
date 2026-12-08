@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from collections.abc import AsyncIterator
 from typing import Annotated, Literal
 
 import httpx
@@ -25,6 +26,14 @@ class HealthResponse(BaseModel):
     services: dict[str, ServiceStatus]
 
 
+async def get_http_client(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> AsyncIterator[httpx.AsyncClient]:
+    """Give each request its own HTTP client and close it afterwards."""
+    async with httpx.AsyncClient(timeout=settings.health_timeout_s) as client:
+        yield client
+
+
 async def check_service(
     client: httpx.AsyncClient, name: str, url: str
 ) -> ServiceStatus:
@@ -42,13 +51,13 @@ async def check_service(
 async def health(
     response: Response,
     settings: Annotated[Settings, Depends(get_settings)],
+    client: Annotated[httpx.AsyncClient, Depends(get_http_client)],
 ) -> HealthResponse:
     """Report whether Ollama and Qdrant are reachable and ready."""
-    async with httpx.AsyncClient(timeout=settings.health_timeout_s) as client:
-        ollama, qdrant = await asyncio.gather(
-            check_service(client, "ollama", f"{settings.ollama_base_url}/api/version"),
-            check_service(client, "qdrant", f"{settings.qdrant_url}/readyz"),
-        )
+    ollama, qdrant = await asyncio.gather(
+        check_service(client, "ollama", f"{settings.ollama_base_url}/api/version"),
+        check_service(client, "qdrant", f"{settings.qdrant_url}/readyz"),
+    )
 
     services = {"ollama": ollama, "qdrant": qdrant}
     all_ok = all(s.ok for s in services.values())
