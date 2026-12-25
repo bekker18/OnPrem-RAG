@@ -1,0 +1,14 @@
+ingest:
+  raw_dir: data/raw
+  min_page_chars: 200
+  toc_exclude:
+    - "^_"
+    - '^(Fig|Figure|Box|Table)\b'
+  documents:
+    openstax-medical-surgical-nursing.pdf:
+      pages: [433, 490]
+      page_label_offset: -18
+    who-global-hypertension-report-2023.pdf:
+      pages: [1, 89]
+    cdc-mmwr-hypertension-prevalence-2017-2021.pdf:
+      page_label_offset: 190
