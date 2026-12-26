@@ -9,9 +9,13 @@ ingest:
     - '^(Fig|Figure|Box|Table)\b'
   documents:
     openstax-medical-surgical-nursing.pdf:
-      pages: [433, 490]
+      pages: [433, 487]
       page_label_offset: -18
     who-global-hypertension-report-2023.pdf:
-      pages: [1, 89]
+      pages: [1, 71]
+    who-hypertension-treatment-guideline-2021.pdf:
+      pages: [1, 41]
+    us-sg-call-to-action-hypertension-2020.pdf:
+      pages: [1, 31]
     cdc-mmwr-hypertension-prevalence-2017-2021.pdf:
       page_label_offset: 190
