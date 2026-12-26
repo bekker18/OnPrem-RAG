@@ -47,8 +47,17 @@ class IngestSettings(BaseModel):
 
     raw_dir: Path = Path("data/raw")
     min_page_chars: int = Field(default=200, ge=0)
+    tokenizer_file: Path = Path("config/nomic-embed-text-tokenizer.json")
+    chunk_tokens: int = Field(default=500, gt=0)
+    chunk_overlap_tokens: int = Field(default=75, ge=0)
     toc_exclude: list[re.Pattern[str]] = []
     documents: dict[str, DocumentOverride] = {}
+
+    @model_validator(mode="after")
+    def check_overlap(self) -> Self:
+        if self.chunk_overlap_tokens >= self.chunk_tokens:
+            raise ValueError("chunk_overlap_tokens must be smaller than chunk_tokens")
+        return self
 
 
 class Settings(BaseSettings):

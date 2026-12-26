@@ -1,6 +1,9 @@
 ingest:
   raw_dir: data/raw
   min_page_chars: 200
+  tokenizer_file: config/nomic-embed-text-tokenizer.json
+  chunk_tokens: 500
+  chunk_overlap_tokens: 75
   toc_exclude:
     - "^_"
     - '^(Fig|Figure|Box|Table)\b'

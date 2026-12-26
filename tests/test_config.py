@@ -28,3 +28,8 @@ def test_unknown_key_is_rejected():
 def test_bad_document_override_is_rejected(override):
     with pytest.raises(ValidationError):
         DocumentOverride.model_validate(override)
+
+
+def test_overlap_must_be_smaller_than_the_chunk():
+    with pytest.raises(ValidationError, match="chunk_overlap_tokens"):
+        IngestSettings.model_validate({"chunk_tokens": 75, "chunk_overlap_tokens": 500})
