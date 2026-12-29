@@ -60,6 +60,19 @@ class IngestSettings(BaseModel):
         return self
 
 
+class EmbeddingSettings(BaseModel):
+    """The `embedding:` section of settings.yaml."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    model: str = "nomic-embed-text"
+    dimensions: int = Field(default=768, gt=0)
+    batch_size: int = Field(default=32, gt=0)
+    timeout_s: float = Field(default=60.0, gt=0)
+    document_prefix: str = "search_document: "
+    query_prefix: str = "search_query: "
+
+
 class Settings(BaseSettings):
     """Runtime configuration. Every top-level field can be overridden by an environment
     variable with the same name in upper case, e.g. OLLAMA_BASE_URL."""
@@ -72,6 +85,7 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://qdrant:6333"
     health_timeout_s: float = 2.0
     ingest: IngestSettings = IngestSettings()
+    embedding: EmbeddingSettings = EmbeddingSettings()
 
     @classmethod
     def settings_customise_sources(
