@@ -26,3 +26,4 @@ embedding:
   timeout_s: 60
   document_prefix: "search_document: "
   query_prefix: "search_query: "
+qdrant_collection: documents

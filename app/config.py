@@ -83,6 +83,7 @@ class Settings(BaseSettings):
 
     ollama_base_url: str = "http://ollama:11434"
     qdrant_url: str = "http://qdrant:6333"
+    qdrant_collection: str = "documents"
     health_timeout_s: float = 2.0
     ingest: IngestSettings = IngestSettings()
     embedding: EmbeddingSettings = EmbeddingSettings()
