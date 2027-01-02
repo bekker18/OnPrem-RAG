@@ -27,3 +27,5 @@ embedding:
   document_prefix: "search_document: "
   query_prefix: "search_query: "
 qdrant_collection: documents
+retrieval:
+  top_k: 5

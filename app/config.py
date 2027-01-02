@@ -73,6 +73,14 @@ class EmbeddingSettings(BaseModel):
     query_prefix: str = "search_query: "
 
 
+class RetrievalSettings(BaseModel):
+    """The `retrieval:` section of settings.yaml."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    top_k: int = Field(default=5, gt=0)
+
+
 class Settings(BaseSettings):
     """Runtime configuration. Every top-level field can be overridden by an environment
     variable with the same name in upper case, e.g. OLLAMA_BASE_URL."""
@@ -87,6 +95,7 @@ class Settings(BaseSettings):
     health_timeout_s: float = 2.0
     ingest: IngestSettings = IngestSettings()
     embedding: EmbeddingSettings = EmbeddingSettings()
+    retrieval: RetrievalSettings = RetrievalSettings()
 
     @classmethod
     def settings_customise_sources(
